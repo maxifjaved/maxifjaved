@@ -31,7 +31,7 @@ I build production platforms — AI systems, real-time collaboration — end to 
 - 10+ years engineering
 - 19 documented platforms (each case study written from the source code)
 - ~7 years: longest solo-run production system (Contribute Cloud, 2016–2024)
-- 4 AI products running under one SSO login (Moburst.ai)
+- 4 AI products running under one SSO login (MobTools.ai)
 
 ## Capabilities
 
@@ -71,12 +71,12 @@ Yes — maintenance, bug fixes, feature enhancements, and technical support as l
 
 19 documented platforms at https://maxifjaved.com/projects — highlights:
 
-### AI Marketing & Platforms (Moburst)
-- **Moburst.ai** — Microservices platform behind Moburst's Growth Labs AI suite: centralized FastAPI auth, handoff-token SSO, dual-language Auth SDK, five-tier RBAC, GCP deploys with health-gated rollback. Four AI tools under one login.
+### AI Marketing & Platforms (MobTools.ai)
+- **MobTools.ai** — Microservices platform behind the MobTools.ai suite: centralized FastAPI auth, handoff-token SSO, dual-language Auth SDK, five-tier RBAC, GCP deploys with health-gated rollback. Four AI tools under one login.
 - **AEO Analytics** — AI answer-engine brand-visibility analytics: unified multi-LLM client across OpenAI, Gemini, Claude, and Perplexity.
 - **Intercept** — AI social intelligence & engagement platform.
 - **AI Community Engagement Automation Engine** — Reddit community automation.
-- **Moburst Growth Labs Satellite Sites** — automated AI content platform.
+- **MobTools.ai Satellites** — automated AI content platform.
 
 ### Educational Technology & Interactive Displays
 - **Contribute Cloud** — zero-install, browser-based classroom collaboration and screen-casting platform (WebRTC/OpenVidu + Socket.io), built and maintained solo for ~7 years; 15 teaching tools and 42 educational games; deployed to schools.

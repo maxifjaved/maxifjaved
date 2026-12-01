@@ -13,6 +13,16 @@
       "permanent": true
     },
     {
+      "source": "/projects/moburst-:slug",
+      "destination": "/projects/mobtools-:slug",
+      "permanent": true
+    },
+    {
+      "source": "/img/projects/moburst-:file",
+      "destination": "/img/projects/mobtools-:file",
+      "permanent": true
+    },
+    {
       "source": "/services",
       "destination": "/",
       "permanent": true

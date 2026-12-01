@@ -1,6 +1,6 @@
 ---
 title: "Intercept - AI Social Intelligence & Engagement Platform"
-description: "Built Intercept, the social intelligence tool behind Moburst's real-time social intent scanning capability - monitoring brand mentions and conversation trends across 13+ social networks, ranking engagement opportunities with multi-model AI, and closing the loop with a Chrome extension that can publish humanized replies."
+description: "Built Intercept, the social intelligence tool behind the MobTools.ai real-time social intent scanning capability - monitoring brand mentions and conversation trends across 13+ social networks, ranking engagement opportunities with multi-model AI, and closing the loop with a Chrome extension that can publish humanized replies."
 
 category: "ai-marketing"
 featured: false
@@ -17,19 +17,19 @@ technologies: ["Python", "FastAPI", "Google Gemini", "Anthropic Claude", "OpenAI
 tags: ["AI Marketing", "Social Listening", "Chrome Extension", "Multi-LLM", "Engagement Automation"]
 
 links:
-  liveUrl: "https://moburst.ai"
-  companyUrl: "https://www.moburst.com/"
+  liveUrl: "https://mobtools.ai"
+  companyUrl: null
   caseStudyUrl: null
   demoUrl: null
 
 images:
   featuredImage:
-    src: "/img/projects/moburst-intercept-hero.jpg"
+    src: "/img/projects/mobtools-intercept-hero.jpg"
     alt: "Intercept dashboard showing ranked social engagement opportunities"
     width: 1200
     height: 630
   thumbnail:
-    src: "/img/projects/moburst-intercept-thumb.jpg"
+    src: "/img/projects/mobtools-intercept-thumb.jpg"
     alt: "Intercept thumbnail"
     width: 400
     height: 300
@@ -41,10 +41,10 @@ seo:
   keywords: ["social listening AI", "social intelligence platform", "Chrome extension automation", "multi-LLM analysis", "brand monitoring", "engagement automation"]
 
 businessContext:
-  client: "Moburst"
-  company: "Moburst"
+  client: "MobTools.ai"
+  company: "MobTools.ai"
   industry: "AI Marketing / Digital Marketing Agency"
-  userBase: "Moburst agency teams and clients monitoring brand and competitor conversations across social networks"
+  userBase: "MobTools.ai agency teams and clients monitoring brand and competitor conversations across social networks"
 
 keyAchievements:
   - "Built a 13+ platform monitoring pipeline ingesting from X, Instagram, Facebook, Reddit, LinkedIn, YouTube, TikTok, Threads, Quora, and more via Apify actor scrapers"
@@ -90,7 +90,7 @@ impactResults:
 
 ## Overview
 
-Intercept is the social intelligence tool behind Moburst's "real-time social intent scanning" capability, part of the agency's Growth Labs AI product unit publicly launched in February 2026. It monitors brand mentions, competitor activity, and conversation trends across 13+ social networks in near real time, then uses AI to surface the highest-value engagement opportunities - from large-scale social data collection, through AI analysis, to an assisted engagement workflow that takes an opportunity all the way to a posted reply.
+Intercept is the social intelligence tool behind the MobTools.ai "real-time social intent scanning" capability, part of the agency's Growth Labs AI product unit publicly launched in February 2026. It monitors brand mentions, competitor activity, and conversation trends across 13+ social networks in near real time, then uses AI to surface the highest-value engagement opportunities - from large-scale social data collection, through AI analysis, to an assisted engagement workflow that takes an opportunity all the way to a posted reply.
 
 The platform answers a hard question for an agency managing many brands: out of the firehose of social conversation, which mentions actually deserve a response right now? Intercept ingests data from across the social web, classifies sentiment and topics with AI, ranks opportunities by relevance, drafts suggested replies, and - through a purpose-built Chrome extension - can carry those replies through to publication with human-like pacing.
 
@@ -111,7 +111,7 @@ The AI layer is multi-model: Google Gemini is the primary engine for sentiment, 
 
 The most technically involved component is the Chrome extension (Manifest V3). A background service worker polls the outreach queue, a shared pacer enforces human-like timing, and each item is dispatched to a platform-specific runner. The Reddit runner is the most complete - a multi-module implementation (login, detect, humanize, comment, selectors) that handles login and two-factor states, detects page conditions, types humanly into the native composer, and deterministically captures the resulting permalink. Facebook and LinkedIn runners are implemented as full modules driving each network's native comment composer, with X and YouTube scaffolded for the same runner contract.
 
-The web application itself is FastAPI with Jinja2 dashboards over SQLite, integrated into Moburst.ai via the shared Auth SDK, and deployed on GCP behind a reverse proxy with daily backups. Slack and Resend (email) provide real-time operational and mention alerting.
+The web application itself is FastAPI with Jinja2 dashboards over SQLite, integrated into MobTools.ai via the shared Auth SDK, and deployed on GCP behind a reverse proxy with daily backups. Slack and Resend (email) provide real-time operational and mention alerting.
 
 ## Impact & Results
 

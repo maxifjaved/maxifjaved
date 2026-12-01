@@ -17,19 +17,19 @@ technologies: ["Bun", "TypeScript", "React 19", "Playwright", "Prisma", "MySQL",
 tags: ["AI Marketing", "Browser Automation", "Reddit Automation", "Content Generation", "Live Observability"]
 
 links:
-  liveUrl: "https://moburst.ai"
-  companyUrl: "https://www.moburst.com/"
+  liveUrl: "https://mobtools.ai"
+  companyUrl: null
   caseStudyUrl: null
   demoUrl: null
 
 images:
   featuredImage:
-    src: "/img/projects/moburst-reddit-hero.jpg"
+    src: "/img/projects/mobtools-reddit-hero.jpg"
     alt: "Community engagement automation dashboard with live session viewer"
     width: 1200
     height: 630
   thumbnail:
-    src: "/img/projects/moburst-reddit-thumb.jpg"
+    src: "/img/projects/mobtools-reddit-thumb.jpg"
     alt: "Community engagement automation engine thumbnail"
     width: 400
     height: 300
@@ -41,10 +41,10 @@ seo:
   keywords: ["Reddit automation", "AI content generation", "Playwright automation", "community engagement AI", "Bun React 19", "browser automation platform"]
 
 businessContext:
-  client: "Moburst"
-  company: "Moburst"
+  client: "MobTools.ai"
+  company: "MobTools.ai"
   industry: "AI Marketing / Digital Marketing Agency"
-  userBase: "Moburst agency teams running community engagement campaigns at scale, primarily on Reddit"
+  userBase: "MobTools.ai agency teams running community engagement campaigns at scale, primarily on Reddit"
 
 keyAchievements:
   - "Built a full-stack automation platform on Bun with a custom Bun.serve() backend and a React 19 + React Router 7 dashboard"
@@ -111,7 +111,7 @@ The AI layer handles content generation: every contribution is composed by Googl
 
 Execution runs through Playwright with persistent per-account browser sessions and human-like pacing - timing variance and jitter rather than machine-gun actions. A concurrency-limited job queue schedules work so activity is naturally spaced rather than bursty. Critically, the whole thing is observable: an Xvfb, x11vnc, and noVNC pipeline streams the live browser into the dashboard, with separate virtual displays for one-time manual setup (logins, 2FA) and ongoing batch automation, so a human can watch and intervene at any time. TOTP/2FA is handled with one-time codes relayed via Slack when an account session needs establishing.
 
-Around the engine sits a campaign and compliance system. Each target community's rules are parsed and checked before a contribution is queued, keeping participation within each community's stated norms. The React dashboard ties it together with real-time status, success rates, queue depth, and per-campaign metrics, and the service integrates with Moburst.ai SSO via the platform Auth SDK.
+Around the engine sits a campaign and compliance system. Each target community's rules are parsed and checked before a contribution is queued, keeping participation within each community's stated norms. The React dashboard ties it together with real-time status, success rates, queue depth, and per-campaign metrics, and the service integrates with MobTools.ai SSO via the platform Auth SDK.
 
 ## Impact & Results
 

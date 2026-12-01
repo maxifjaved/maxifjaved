@@ -17,19 +17,19 @@ technologies: ["Python", "FastAPI", "OpenAI GPT-5.2", "Google Gemini", "Anthropi
 tags: ["AI Marketing", "Answer Engine Optimization", "Multi-LLM", "Brand Analytics", "SaaS Dashboard"]
 
 links:
-  liveUrl: "https://moburst.ai"
-  companyUrl: "https://www.moburst.com/"
+  liveUrl: "https://mobtools.ai"
+  companyUrl: null
   caseStudyUrl: null
   demoUrl: null
 
 images:
   featuredImage:
-    src: "/img/projects/moburst-aeo-hero.jpg"
+    src: "/img/projects/mobtools-aeo-hero.jpg"
     alt: "AEO Analytics dashboard showing brand visibility across AI answer engines"
     width: 1200
     height: 630
   thumbnail:
-    src: "/img/projects/moburst-aeo-thumb.jpg"
+    src: "/img/projects/mobtools-aeo-thumb.jpg"
     alt: "AEO Analytics thumbnail"
     width: 400
     height: 300
@@ -41,10 +41,10 @@ seo:
   keywords: ["Answer Engine Optimization", "AEO", "AI search visibility", "multi-LLM platform", "brand monitoring AI", "FastAPI", "GEO"]
 
 businessContext:
-  client: "Moburst"
-  company: "Moburst"
+  client: "MobTools.ai"
+  company: "MobTools.ai"
   industry: "AI Marketing / Digital Marketing Agency"
-  userBase: "Moburst's internal Growth Labs teams and agency clients tracking brand visibility in AI search"
+  userBase: "Internal MobTools.ai teams and agency clients tracking brand visibility in AI search"
 
 keyAchievements:
   - "Built a unified multi-LLM client querying four providers (OpenAI GPT-5.2, Google Gemini, Anthropic Claude, Perplexity) behind one normalized interface"
@@ -85,12 +85,12 @@ impactResults:
   - "Consolidated four AI providers into one tool and one normalized data model, removing per-provider integration friction"
   - "Delivered exact cost visibility on every analysis run, enabling deliberate cost/quality trade-offs across models"
   - "Turned raw model answers into action via AI-generated comparative reports with concrete recommendations"
-  - "Shipped as a first-class member of the Moburst.ai Growth Labs suite with shared SSO and RBAC"
+  - "Shipped as a first-class member of the MobTools.ai suite with shared SSO and RBAC"
 ---
 
 ## Overview
 
-AEO Analytics is an Answer Engine Optimization platform built for Moburst that measures how brands show up inside AI answer engines such as ChatGPT, Google Gemini, Claude, and Perplexity. As buyers increasingly ask an AI assistant instead of running a search, ranking no longer means a blue link - it means whether the model mentions a brand, where in the answer, and in what sentiment. AEO Analytics turns that opaque surface into measurable data by querying multiple large language models with brand- and topic-specific prompts, then parsing each response to extract brand mentions, ranking position, share of voice against competitors, and sentiment. Results roll up into visibility dashboards and AI-generated recommendation reports, with full token-level cost tracking per provider. The tool was built by the main developer on the team as one of Moburst's proprietary Growth Labs products.
+AEO Analytics is an Answer Engine Optimization platform built for MobTools.ai that measures how brands show up inside AI answer engines such as ChatGPT, Google Gemini, Claude, and Perplexity. As buyers increasingly ask an AI assistant instead of running a search, ranking no longer means a blue link - it means whether the model mentions a brand, where in the answer, and in what sentiment. AEO Analytics turns that opaque surface into measurable data by querying multiple large language models with brand- and topic-specific prompts, then parsing each response to extract brand mentions, ranking position, share of voice against competitors, and sentiment. Results roll up into visibility dashboards and AI-generated recommendation reports, with full token-level cost tracking per provider. The tool was built by the main developer on the team as one of the proprietary MobTools.ai products.
 
 ## Key Achievements
 
@@ -99,7 +99,7 @@ AEO Analytics is an Answer Engine Optimization platform built for Moburst that m
 - Implemented batch "job groups" to run a full prompt set across many brands and providers in one orchestrated pass, with progress and status tracking
 - Engineered per-provider cost tracking at the token level, calculating input/output cost against each model's pricing
 - Built topic-level analytics that aggregate visibility scores and average rank across keyword and topic clusters
-- Integrated the platform's shared Auth SDK for single sign-on and role-based access alongside the rest of the Moburst.ai suite
+- Integrated the platform's shared Auth SDK for single sign-on and role-based access alongside the rest of the MobTools.ai suite
 
 ## Technical Implementation
 
@@ -109,7 +109,7 @@ On top of that client sits the measurement layer. For each brand/topic prompt, t
 
 Cost control is treated as a first-class feature. Because multi-model analysis at scale can get expensive quickly, the platform tracks input and output tokens per call and applies each provider's pricing to produce exact per-run and per-provider costs, letting the team choose faster, cheaper models for breadth and stronger models for depth.
 
-The application is a FastAPI service with server-rendered Jinja2 dashboards, backed by SQLite for analytics storage, and integrated into the Moburst.ai platform via the shared Auth SDK. It runs on GCP behind a reverse proxy with automated daily database backups.
+The application is a FastAPI service with server-rendered Jinja2 dashboards, backed by SQLite for analytics storage, and integrated into the MobTools.ai platform via the shared Auth SDK. It runs on GCP behind a reverse proxy with automated daily database backups.
 
 ## Impact & Results
 
@@ -118,4 +118,4 @@ The application is a FastAPI service with server-rendered Jinja2 dashboards, bac
 - Delivered exact cost visibility on every analysis run, enabling deliberate cost/quality trade-offs across models
 - Turned raw model answers into action via AI-generated comparative reports with concrete recommendations
 - Scaled analysis with batch job groups, letting the team benchmark many brands and topics in a single orchestrated run
-- Shipped as a first-class member of the Moburst.ai Growth Labs suite with shared SSO and RBAC
+- Shipped as a first-class member of the MobTools.ai suite with shared SSO and RBAC
