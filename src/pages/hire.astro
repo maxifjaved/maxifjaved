@@ -1,0 +1,194 @@
+---
+import { getCollection } from "astro:content";
+import MainLayout from "../layouts/MainLayout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import ClientFeedback from "../components/ClientFeedback.astro";
+import ContactBand from "../components/ContactBand.astro";
+import FAQ from "../components/FAQ.astro";
+import WorkRow from "../components/WorkRow.astro";
+import Icon from "../components/Icon.astro";
+import { services } from "../data/services";
+import { upwork, reviewsById } from "../data/upwork";
+
+const breadcrumbItems = [
+  { name: "Home", url: "https://maxifjaved.com" },
+  { name: "Hire", url: "https://maxifjaved.com/hire" },
+];
+
+const terms = [
+  { label: "Rate", value: "$45/hour, or a fixed quote for a defined piece of work" },
+  { label: "Availability", value: "Available for projects now" },
+  { label: "Where", value: "Remote from Lahore, Pakistan, for clients in the US, the UK, and elsewhere" },
+  { label: "How", value: "Hire me directly, or through Upwork if you prefer its contracts and payment protection" },
+];
+
+const steps = [
+  {
+    title: "You describe where it stands",
+    body: "A few lines about the product, the stack, and what is wrong or missing. I reply within 24 hours.",
+  },
+  {
+    title: "I read it and scope it",
+    body: "For existing code, I read it before quoting. You get a written scope: what will be done, in what order, and the hours or the fixed price.",
+  },
+  {
+    title: "Work you can see",
+    body: "Iterative development with regular demos, so you see working software as it is built — not a status report.",
+  },
+  {
+    title: "Handover, or I stay",
+    body: "Deployed, documented, and yours. Ongoing maintenance and support are available afterwards.",
+  },
+];
+
+const proofSlugs = [
+  "mobtools-ai-platform",
+  "contribute-cloud",
+  "tipx-threat-intelligence",
+  "managemyled",
+];
+const allProjects = await getCollection("projects");
+const proof = proofSlugs
+  .map((slug) => allProjects.find((p) => p.id === slug))
+  .filter(Boolean);
+
+const reviews = reviewsById(["partner", "vision", "fast", "devops", "collaborator", "extra-mile"]);
+
+const faqs = [
+  {
+    question: "How do I hire Muhammad Asif Javed?",
+    answer:
+      "Send a message through the contact form, email axif.javed@gmail.com, or message on WhatsApp at +92 332 464 7331. Describe the product and where it stands; you get a reply within 24 hours, then a written scope with hours or a fixed price.",
+  },
+  {
+    question: "What does it cost?",
+    answer:
+      "$45/hour for consulting and development, or a fixed quote for a defined piece of work.",
+  },
+  {
+    question: "Is the work on this site real, and how can I check it?",
+    answer:
+      "Every project page is a case study written from the project's source code, with a link to the live product where there is one. Client feedback is quoted word for word from Upwork, which publishes the contract, dates, and rating beside each review: 38 jobs, 2,602 hours, and a 100% Job Success score as of December 2026.",
+  },
+  {
+    question: "Do you work alone or inside a team?",
+    answer:
+      "Both. I was the sole developer on most of the platforms documented here, including one I built and maintained for about seven years. On others I was lead developer, or the main developer on a team with a team lead.",
+  },
+  {
+    question: "Can you take over code someone else wrote?",
+    answer:
+      "Yes. That includes apps generated with AI coding tools and projects another developer left unfinished. See the codebase rescue page for how that work runs.",
+  },
+  {
+    question: "Which parts of a product do you cover?",
+    answer:
+      "All of it: backend, frontend, database, infrastructure, and deployment. React and Next.js, Node.js and Python, PostgreSQL and MongoDB, on GCP, AWS, or DigitalOcean with Docker.",
+  },
+];
+---
+
+<MainLayout
+  title="Hire Muhammad Asif Javed - Senior Full-Stack & AI Platform Engineer"
+  description="Hire one senior engineer for the whole platform: AI integration, WebRTC, or rescuing an app that breaks in production. $45/hour, with checkable client feedback."
+  keywords="hire full-stack developer, hire AI platform engineer, hire WebRTC developer, hire senior developer remote, freelance full-stack developer, codebase rescue developer, Muhammad Asif Javed hire"
+  canonicalUrl="https://maxifjaved.com/hire"
+>
+  <Breadcrumb items={breadcrumbItems} />
+
+  <section class="shell">
+    <header class="max-w-3xl pt-10 sm:pt-14">
+      <p class="eyebrow">Hire · Available for projects</p>
+      <h1 class="display mt-3 text-4xl sm:text-5xl text-ink">
+        One senior engineer for <em>the whole platform.</em>
+      </h1>
+      <p class="mt-5 max-w-2xl font-display text-lg leading-relaxed text-ink-2">
+        Backend, frontend, database, infrastructure, and deployment from one
+        person, with ten years of production systems behind it: 19 documented
+        platforms, and client feedback on Upwork that you can read for
+        yourself.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a href="/contact" class="btn btn-primary">Describe your project</a>
+        <a href={upwork.url} rel="noopener" class="btn btn-quiet">Hire through Upwork</a>
+      </div>
+    </header>
+
+    <dl class="mt-12 max-w-3xl border-b border-line">
+      {terms.map((term) => (
+        <div class="grid gap-x-6 gap-y-1 border-t border-line py-4 sm:grid-cols-[9rem_minmax(0,1fr)]">
+          <dt class="figure-label">{term.label}</dt>
+          <dd class="text-[0.9375rem] leading-relaxed text-ink">{term.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="mt-16 sm:mt-20 bg-paper-2 py-16" aria-labelledby="services-title">
+    <div class="shell">
+      <h2 id="services-title" class="display text-2xl sm:text-3xl text-ink">What I&rsquo;m hired for</h2>
+      <div class="mt-8 grid gap-10 sm:grid-cols-3">
+        {services.map((service) => (
+          <a href={`/services/${service.slug}`} class="group block border-t border-line-strong pt-5">
+            <h3 class="font-medium text-ink transition-colors group-hover:text-accent inline-flex items-baseline gap-2">
+              {service.name}
+              <Icon name="arrow-right" size={14} class="shrink-0 translate-y-px text-ink-3" />
+            </h3>
+            <p class="mt-2.5 text-[0.9375rem] leading-relaxed text-ink-2">{service.signs[0]}</p>
+          </a>
+        ))}
+      </div>
+      <p class="mt-10 max-w-2xl text-[0.9375rem] leading-relaxed text-ink-2">
+        Something else on this stack, such as a new platform from zero or
+        one engineer to own a product end to end?
+        <a href="/contact" class="link">Tell me about it</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="shell mt-16 sm:mt-20" aria-labelledby="process-title">
+    <h2 id="process-title" class="display text-2xl sm:text-3xl text-ink">How an engagement runs</h2>
+    <ol class="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((step, index) => (
+        <li class="border-t border-line-strong pt-5">
+          <p class="figure-label">Step {index + 1}</p>
+          <h3 class="mt-2 font-medium text-ink">{step.title}</h3>
+          <p class="mt-2.5 text-[0.9375rem] leading-relaxed text-ink-2">{step.body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="shell mt-16 sm:mt-20">
+    <ClientFeedback reviews={reviews} />
+  </div>
+
+  <section class="shell mt-16 sm:mt-20" aria-labelledby="proof-title">
+    <div class="flex items-baseline justify-between gap-4">
+      <h2 id="proof-title" class="display text-2xl sm:text-3xl text-ink">Built and shipped</h2>
+      <a href="/projects" class="link text-sm">All {allProjects.length} projects</a>
+    </div>
+    <div class="mt-5 border-b border-line">
+      {proof.map((project) => (
+        <WorkRow
+          slug={project.id}
+          title={project.data.title}
+          summary={project.data.seo.description}
+          category={project.data.category}
+          startDate={project.data.startDate}
+          endDate={project.data.endDate}
+          status={project.data.status}
+          technologies={project.data.technologies}
+        />
+      ))}
+    </div>
+  </section>
+
+  <div class="shell mt-16 sm:mt-20">
+    <FAQ faqs={faqs} title="Questions before hiring" />
+  </div>
+
+  <ContactBand eyebrow="Available for projects · reply within 24 hours">
+    Have a platform that needs <em>one engineer who does all of it?</em>
+  </ContactBand>
+</MainLayout>

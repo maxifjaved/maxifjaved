@@ -1,0 +1,152 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import ClientFeedback from "../../components/ClientFeedback.astro";
+import ContactBand from "../../components/ContactBand.astro";
+import FAQ from "../../components/FAQ.astro";
+import Icon from "../../components/Icon.astro";
+import { services, type Service } from "../../data/services";
+import { reviewsById } from "../../data/upwork";
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+const canonicalUrl = `https://maxifjaved.com/services/${service.slug}`;
+const others = services.filter((s) => s.slug !== service.slug);
+
+const breadcrumbItems = [
+  { name: "Home", url: "https://maxifjaved.com" },
+  { name: "Hire", url: "https://maxifjaved.com/hire" },
+  { name: service.name, url: canonicalUrl },
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": service.name,
+  "description": service.description,
+  "url": canonicalUrl,
+  "provider": { "@id": "https://maxifjaved.com/#person" },
+  "areaServed": "Worldwide",
+  "offers": {
+    "@type": "Offer",
+    "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "45",
+      "priceCurrency": "USD",
+      "unitText": "HOUR",
+    },
+  },
+};
+---
+
+<MainLayout
+  title={service.metaTitle}
+  description={service.description}
+  keywords={service.keywords}
+  canonicalUrl={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)}></script>
+  <Breadcrumb items={breadcrumbItems} />
+
+  <section class="shell">
+    <header class="max-w-3xl pt-10 sm:pt-14">
+      <p class="eyebrow">Service · $45/hour or fixed quote</p>
+      <h1 class="display mt-3 text-4xl sm:text-5xl text-ink">
+        {service.heading} <em>{service.emphasis}</em>
+      </h1>
+      <p class="mt-5 max-w-2xl font-display text-lg leading-relaxed text-ink-2">
+        {service.lead}
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a href="/contact" class="btn btn-primary">Describe your project</a>
+        <a href="/hire" class="btn btn-quiet">How hiring me works</a>
+      </div>
+    </header>
+  </section>
+
+  <section class="shell mt-16 sm:mt-20" aria-labelledby="signs-title">
+    <h2 id="signs-title" class="display text-2xl sm:text-3xl text-ink">When to call me</h2>
+    <ul class="mt-5 max-w-3xl border-b border-line">
+      {service.signs.map((sign) => (
+        <li class="border-t border-line py-4 text-[0.9375rem] leading-relaxed text-ink-2">{sign}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mt-16 sm:mt-20 bg-paper-2 py-16" aria-labelledby="steps-title">
+    <div class="shell">
+      <h2 id="steps-title" class="display text-2xl sm:text-3xl text-ink">What I do</h2>
+      <ol class="mt-8 grid gap-10 sm:grid-cols-3">
+        {service.steps.map((step, index) => (
+          <li class="border-t border-line-strong pt-5">
+            <p class="figure-label">Step {index + 1}</p>
+            <h3 class="mt-2 font-medium text-ink">{step.title}</h3>
+            <p class="mt-2.5 text-[0.9375rem] leading-relaxed text-ink-2">{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="shell mt-16 sm:mt-20" aria-labelledby="proof-title">
+    <h2 id="proof-title" class="display text-2xl sm:text-3xl text-ink">Where I have done it</h2>
+    <p class="mt-3 max-w-2xl text-[0.9375rem] leading-relaxed text-ink-2">
+      Each line links to a case study written from the project&rsquo;s source code.
+    </p>
+    <div class="mt-5 border-b border-line">
+      {service.proof.map((item) => (
+        <a
+          href={`/projects/${item.project}`}
+          class="group grid gap-x-6 gap-y-1 border-t border-line py-5 sm:grid-cols-[12rem_minmax(0,1fr)]"
+        >
+          <span class="display text-lg text-ink transition-colors group-hover:text-accent inline-flex items-baseline gap-2">
+            {item.label}
+            <Icon name="arrow-right" size={14} class="shrink-0 translate-y-px text-ink-3" />
+          </span>
+          <span class="text-[0.9375rem] leading-relaxed text-ink-2">{item.body}</span>
+        </a>
+      ))}
+    </div>
+
+    {service.contracts.length > 0 && (
+      <div class="mt-10 max-w-3xl">
+        <h3 class="eyebrow">Client contracts on Upwork</h3>
+        <ul class="mt-4 space-y-2 text-[0.9375rem] leading-relaxed text-ink-2">
+          {service.contracts.map((contract) => <li>{contract}</li>)}
+        </ul>
+      </div>
+    )}
+  </section>
+
+  <div class="shell mt-16 sm:mt-20">
+    <ClientFeedback reviews={reviewsById(service.reviews)} />
+  </div>
+
+  <div class="shell mt-16 sm:mt-20">
+    <FAQ faqs={service.faqs} />
+  </div>
+
+  <section class="shell mt-16 sm:mt-20" aria-labelledby="others-title">
+    <h2 id="others-title" class="eyebrow">Also hired for</h2>
+    <ul class="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-[0.9375rem]">
+      {others.map((other) => (
+        <li><a href={`/services/${other.slug}`} class="link">{other.name}</a></li>
+      ))}
+      <li><a href="/projects" class="link">All documented work</a></li>
+    </ul>
+  </section>
+
+  <ContactBand eyebrow="Available for projects · reply within 24 hours">
+    Tell me where it stands, and <em>I&rsquo;ll tell you what it needs.</em>
+  </ContactBand>
+</MainLayout>

@@ -1,0 +1,58 @@
+---
+// Client feedback copied from Upwork, with the figures and the link a reader
+// needs to check it. Shared by the home page, /hire and the service pages.
+import { upwork, type Review } from "../data/upwork";
+
+interface Props {
+  reviews?: Review[];
+  title?: string;
+  id?: string;
+  stats?: boolean;
+}
+
+const {
+  reviews = upwork.reviews,
+  title = "What clients say",
+  id = "feedback",
+  stats = true,
+} = Astro.props;
+---
+
+<section id={id} aria-labelledby={`${id}-title`}>
+  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+    <h2 id={`${id}-title`} class="display text-2xl sm:text-3xl text-ink">{title}</h2>
+    <a href={upwork.url} rel="noopener" class="link text-sm">Check it on Upwork</a>
+  </div>
+
+  {stats && (
+    <dl class="mt-6 grid grid-cols-2 gap-y-6 border-y border-line py-6 sm:grid-cols-4">
+      {upwork.stats.map((stat) => (
+        <div class="pr-6">
+          <dd class="figure-value text-2xl sm:text-[1.75rem]">{stat.value}</dd>
+          <dt class="mt-1 figure-label">{stat.label}</dt>
+        </div>
+      ))}
+    </dl>
+  )}
+
+  <div class="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+    {reviews.map((review) => (
+      <figure class="border-t border-line-strong pt-5">
+        <blockquote class="font-display text-lg leading-relaxed text-ink">
+          &ldquo;{review.quote}&rdquo;
+        </blockquote>
+        <figcaption class="mt-3 font-mono text-xs leading-relaxed text-ink-3">
+          Upwork client · {review.contract} · {review.period} · rated 5.0{review.excerpt && " · excerpt"}
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <p class="mt-8 max-w-2xl text-sm leading-relaxed text-ink-2">
+    Every quote is copied word for word from the client feedback on
+    <a href={upwork.url} rel="noopener" class="link">my Upwork profile</a>,
+    where I am listed as {upwork.listedAs}. Upwork has verified my identity,
+    and feedback there can only be left by the client of a contract. Figures
+    as of {upwork.readOn}.
+  </p>
+</section>

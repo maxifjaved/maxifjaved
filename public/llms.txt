@@ -7,6 +7,12 @@
 - [About](https://maxifjaved.com/about): Personal story, career timeline, and technical range
 - [Contact](https://maxifjaved.com/contact): Contact form and direct channels
 
+## Hire
+- [Hire](https://maxifjaved.com/hire): Rate ($45/hour or fixed quote), how an engagement runs, client feedback, and how to start
+- [Codebase rescue](https://maxifjaved.com/services/codebase-rescue): Taking over an AI-built, inherited, or half-finished app that breaks in production - audit, fixes, tests, and a deploy that rolls back
+- [WebRTC developer](https://maxifjaved.com/services/webrtc-developer): Screen casting, live video, and real-time classrooms on OpenVidu, mediasoup, Jitsi, Agora, and Socket.io
+- [AI integration developer](https://maxifjaved.com/services/ai-integration-developer): LLM features built as production systems - multi-provider clients, cost tracking, SSO, and deploys that roll back
+
 ## Work
 - [Work index](https://maxifjaved.com/projects): 19 documented platforms with case studies written from source code
 - [Writing](https://maxifjaved.com/blogs): Engineering notes and architecture comparisons
@@ -33,12 +39,18 @@
 - **Rate**: $45/hour or project-based quotes
 - **Support**: Ongoing maintenance and technical support available
 
+## Client Feedback
+Verifiable on Upwork (https://www.upwork.com/freelancers/~01b8aa2b53db9555d2), where the profile is listed as Muhammad Kashif J. As of December 2026: 100% Job Success, 38 jobs, 2,602 hours worked, 28 contracts rated 5.0 out of 5. Client quotes, copied word for word:
+- "He's more than just a developer, he's a trustworthy partner who's always available, demonstrating an eagerness to offer assistance whenever needed." - client, MERN & MEVN Stack contract, Jan 2022 - Jun 2023
+- "He has strong technical skills, good attitude and delivers with quality, highly recommended and will definitively hire again." - client, React developer contract, Mar 2020
+- "He was able to deliver the code on time and knows his stuff well." - client, DevOps with ReactJS and MongoDB contract, Dec 2022
+
 ## Hiring Information
 **Available for**: AI integration and platform engineering, WebRTC and real-time systems, enterprise platform development, educational technology, cybersecurity systems, full-stack development
 
 **Ideal for**: Companies that want one senior engineer to own an entire platform - architecture, code, infrastructure, and deployment
 
-**Contact**: Direct inquiries through the contact form or email for project discussions and quotes
+**Contact**: Direct inquiries through the contact form or email for project discussions and quotes; a reply within 24 hours. Can also be hired through Upwork.
 
 ## Complete Site Content
 For comprehensive content including detailed project descriptions, full FAQ, technical approach, and hiring process, see: [Full Site Content](https://maxifjaved.com/llms-full.txt)
@@ -54,6 +66,7 @@ For comprehensive content including detailed project descriptions, full FAQ, tec
 ## Identity & Profiles
 - [LinkedIn](https://linkedin.com/in/maxifjaved)
 - [GitHub](https://github.com/maxifjaved)
+- [Upwork](https://www.upwork.com/freelancers/~01b8aa2b53db9555d2) (listed as Muhammad Kashif J.)
 - [Email](mailto:axif.javed@gmail.com)
 - [WhatsApp](https://wa.me/923324647331)
 

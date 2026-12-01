@@ -3,7 +3,9 @@ import { getCollection } from "astro:content";
 import MainLayout from "../layouts/MainLayout.astro";
 import WorkRow from "../components/WorkRow.astro";
 import FAQ from "../components/FAQ.astro";
-import Icon from "../components/Icon.astro";
+import ClientFeedback from "../components/ClientFeedback.astro";
+import ContactBand from "../components/ContactBand.astro";
+import { reviewsById } from "../data/upwork";
 
 const faqs = [
   {
@@ -62,16 +64,21 @@ const posts = (
   await getCollection("blogs", ({ data }) => data.draft !== true)
 ).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
+const reviews = reviewsById(["partner", "vision", "fast", "devops"]);
+
 const capabilities = [
   {
+    href: "/services/ai-integration-developer",
     title: "AI integration & platforms",
     body: "Multi-LLM systems across OpenAI, Gemini, Claude, and Perplexity; microservices with SSO and role-based access; structured-output pipelines and self-verification layers. Built as production platforms, not demos.",
   },
   {
+    href: "/services/webrtc-developer",
     title: "Real-time systems",
     body: "WebRTC casting and video (OpenVidu), Socket.io collaboration, live whiteboards, and browser-based remote control of device fleets. A decade of shipping systems where latency is the product.",
   },
   {
+    href: "/hire",
     title: "Full-stack delivery, end to end",
     body: "Backend, frontend, database, infrastructure, and DevOps from one architect. React/Next.js, Node and Python, PostgreSQL and MongoDB, GCP and Docker — with deploys, backups, and rollbacks handled.",
   },
@@ -98,7 +105,7 @@ const capabilities = [
     </p>
     <div class="mt-9 flex flex-wrap items-center gap-4">
       <a href="/projects" class="btn btn-primary">View the work</a>
-      <a href="/contact" class="btn btn-quiet">Contact me</a>
+      <a href="/hire" class="btn btn-quiet">Hire me</a>
       <span class="ml-1 inline-flex items-center gap-2 text-sm text-ink-2">
         <span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
         Available for projects
@@ -146,19 +153,25 @@ const capabilities = [
       </h2>
       <div class="mt-8 grid gap-10 sm:grid-cols-3">
         {capabilities.map((cap) => (
-          <div class="border-t border-line-strong pt-5">
-            <h3 class="font-medium text-ink">{cap.title}</h3>
+          <a href={cap.href} class="group block border-t border-line-strong pt-5">
+            <h3 class="font-medium text-ink transition-colors group-hover:text-accent">{cap.title}</h3>
             <p class="mt-2.5 text-[0.9375rem] leading-relaxed text-ink-2">{cap.body}</p>
-          </div>
+          </a>
         ))}
       </div>
       <p class="mt-10 text-[0.9375rem] text-ink-2">
         Consulting and development at
         <span class="figure-value text-base">$45/hour</span>, or project-based —
-        <a href="/contact" class="link">ask for a quote</a>.
+        <a href="/hire" class="link">how hiring me works</a>. Also hired to
+        <a href="/services/codebase-rescue" class="link">rescue apps that break in production</a>.
       </p>
     </div>
   </section>
+
+  <!-- Client feedback -->
+  <div class="shell mt-20 sm:mt-24">
+    <ClientFeedback reviews={reviews} />
+  </div>
 
   <!-- Writing -->
   <section class="shell mt-20 sm:mt-24" aria-labelledby="writing-title">
@@ -189,20 +202,7 @@ const capabilities = [
   </div>
 
   <!-- Contact band -->
-  <section class="shell mt-20 sm:mt-24" aria-labelledby="contact-title">
-    <div class="rounded-lg bg-well px-8 py-12 sm:px-12 sm:py-14 text-paper-inverse">
-      <p class="eyebrow !text-paper-inverse/60">Currently building AI &amp; digital-signage systems</p>
-      <h2 id="contact-title" class="display mt-4 max-w-2xl text-3xl sm:text-4xl">
-        Have a platform that needs <em>one engineer who does all of it?</em>
-      </h2>
-      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-        <a href="/contact" class="btn bg-paper text-ink hover:bg-paper-2 transition-colors">
-          Start a conversation <Icon name="arrow-right" size={16} />
-        </a>
-        <a href="mailto:axif.javed@gmail.com" class="text-[0.9375rem] text-paper-inverse/80 underline decoration-paper-inverse/30 underline-offset-4 hover:decoration-paper-inverse transition-colors">
-          axif.javed@gmail.com
-        </a>
-      </div>
-    </div>
-  </section>
+  <ContactBand eyebrow="Currently building AI & digital-signage systems">
+    Have a platform that needs <em>one engineer who does all of it?</em>
+  </ContactBand>
 </MainLayout>

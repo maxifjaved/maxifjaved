@@ -19,8 +19,10 @@ This document mirrors the content of maxifjaved.com for AI systems. Every figure
 4. Project Portfolio Summary
 5. Technical Approach
 6. Client Information
-7. Contact Information
-8. Availability for Hire
+7. Hiring
+8. Client Feedback
+9. Contact Information
+10. Availability for Hire
 
 ## Homepage Content
 
@@ -126,6 +128,156 @@ Yes — maintenance, bug fixes, feature enhancements, and technical support as l
 - Project-based quotes for defined scopes
 - Ongoing maintenance retainers
 
+## Hiring
+
+Hire page: https://maxifjaved.com/hire
+
+- **Rate**: $45/hour, or a fixed quote for a defined piece of work
+- **Availability**: Available for projects now
+- **Where**: Remote from Lahore, Pakistan, for clients in the US, the UK, and elsewhere
+- **How**: Hire directly (contact form, email, WhatsApp), or through Upwork
+- **Process**: describe where the product stands (reply within 24 hours); existing code is read before quoting and you get a written scope with hours or a fixed price; iterative development with regular demos; handover with ongoing maintenance available
+
+### Rescue an app that breaks in production
+
+Page: https://maxifjaved.com/services/codebase-rescue
+
+The app was generated with an AI coding tool, handed over by a developer who left, or shipped in a hurry. It works in the demo and fails with real users. I take it over, find what is actually wrong, and make it hold - one senior engineer across backend, frontend, database, and deployment.
+
+When to call:
+- It was built with an AI coding tool, and nobody on the team can explain how it works.
+- Every fix breaks something else, and there are no tests and no staging environment.
+- The previous developer left, and the deploy process went with them.
+- It runs for ten users and falls over at a hundred.
+
+What is done:
+- Read before touching: I read the code, the database, and the production setup, then give you a written list: what is broken, what is risky, and what is fine, ordered by what costs you users.
+- Stop the failures: Fix the errors users hit, add error handling where data can be lost, and put the app on a scripted deploy that can roll back when a release goes wrong.
+- Make it maintainable: Tests around the paths that matter, a staging environment, and written setup notes - so the next change does not depend on me.
+
+Where it has been done:
+- Crystal Ball (https://maxifjaved.com/projects/crystalball-pro): Started as the frontend developer, built the second-version frontend, and was promoted to lead developer over backend, frontend, and DevOps.
+- ManageMyLED (https://maxifjaved.com/projects/managemyled): The 2022-2024 rebuild of a device-management product onto Next.js, Prisma, and Socket.IO: I built the web portal solo, 29 API routes.
+- MobTools.ai (https://maxifjaved.com/projects/mobtools-ai-platform): Scripted releases across three environments that swap atomically and roll back on a failed health check, with daily backups kept 30 days.
+- Contribute Cloud (https://maxifjaved.com/projects/contribute-cloud): Kept one production platform running and growing, solo, for about seven years.
+
+Client contracts on Upwork:
+- Six bug-fixing contracts titled “MERN fullstack developer for bug fixing”, Feb - Aug 2020, each rated 5.0
+- “Fixes to React Native Mobile App (React+node+mongodb)”, 2020, rated 5.0
+- “Finalize Javascript Code”, 2020, rated 5.0
+
+Q: Can you fix an app built with Cursor, Lovable, Bolt, or another AI tool?
+A: Yes, when it is on a stack I work in: React or Next.js, Node.js, Python and FastAPI, PostgreSQL, MongoDB or MySQL. The tool does not matter; what it leaves behind is ordinary code, and it gets the same treatment - read it, find the real failures, fix them, and add the tests and deploy process the tool never wrote.
+
+Q: Do you repair the code or rewrite it?
+A: Repair first. A rewrite throws away the parts that work, so I rewrite only the pieces where repair would cost more. You get that judgement in writing, per part of the app, before the work starts.
+
+Q: What does a rescue cost?
+A: Work is billed at $45/hour, or as a fixed quote once the read-through shows the size of the job. You can hire me directly or through Upwork.
+
+Q: Will you keep maintaining it afterwards?
+A: Yes. I offer ongoing maintenance and support, and long engagements are normal for me: I maintained one production platform solo for about seven years.
+
+### WebRTC and real-time systems
+
+Page: https://maxifjaved.com/services/webrtc-developer
+
+I have spent most of a decade on browser-based casting, live video, and collaboration, built and run in production for schools. I build the media layer, the signaling, the app around it, and the servers it runs on.
+
+When to call:
+- You need screen sharing, live video, or casting inside a product that already exists.
+- Your media server is installed but calls drop, or it only works on the local network.
+- You are choosing between OpenVidu, mediasoup, Jitsi, and a hosted service such as Agora.
+- You need it to work in a plain browser, with nothing for the user to install.
+
+What is done:
+- Pick the right media stack: A self-hosted server (OpenVidu, mediasoup, Jitsi) or a hosted one (Agora), chosen for your numbers, budget, and network - I have shipped work on all four.
+- Build the whole path: Session and token backend, the browser clients on both ends, the real-time layer for chat, whiteboards, and control messages, and the media server deployment.
+- Run it: Deployment on your cloud, monitoring, and maintenance after launch. The systems below stayed in production for years.
+
+Where it has been done:
+- Contribute Cloud (https://maxifjaved.com/projects/contribute-cloud): Zero-install classroom platform: OpenVidu casting with a multi-cast grid of student streams, plus Socket.io whiteboard, slide, and chat sync. Built and maintained solo, about seven years.
+- JustCastIt (https://maxifjaved.com/projects/justcastit): Browser-to-display screen casting paired with a six-digit code or a QR code, several casters per session, working over the internet and not only the local network.
+- ManageMyLED (https://maxifjaved.com/projects/managemyled): Live remote control of interactive displays: an administrator sees and operates a panel's screen from the browser, over Agora and OpenVidu streaming.
+- TouchIT Air (https://maxifjaved.com/projects/touchit-air): Android AirPlay receiver with hardware H.264 decoding, so a display takes screen mirroring with no extra hardware.
+
+Client contracts on Upwork:
+- “MERN stack developer with WebRTC experience”, Dec 2020 - Jul 2023, 177 hours, rated 5.0
+- “mediasoup server assistance”, Nov 2023 - Jun 2024
+- “Mediasoup install linux”, 2022, rated 5.0
+- “Refine a current Jitsi Installation”, 2020, rated 5.0
+
+Q: Which WebRTC media servers have you worked with?
+A: OpenVidu in two production platforms (Contribute Cloud and JustCastIt), Agora alongside OpenVidu for remote control in ManageMyLED, and mediasoup and Jitsi on client contracts through Upwork.
+
+Q: Can you add screen sharing or video to an existing app?
+A: Yes. JustCastIt is exactly that shape: a session and token service on Node.js, a caster page, and a receiver page, with pairing by a short code or QR code. The same pieces fit into an existing product.
+
+Q: Do you deploy and maintain the media server too?
+A: Yes. I deployed and maintained the OpenVidu server and Node.js backend behind JustCastIt on a DigitalOcean Linux server, so casting works over the internet and not only inside one network.
+
+Q: What does it cost?
+A: $45/hour, or a fixed quote for a defined piece of work. You can hire me directly or through Upwork.
+
+### AI integration and platforms
+
+Page: https://maxifjaved.com/services/ai-integration-developer
+
+Calling a model is the easy part. The work is everything around it: one interface over several providers, knowing what each run costs, logins and roles, and a deploy you can trust. I build that whole system - backend, frontend, database, and infrastructure.
+
+When to call:
+- You have an AI prototype and need it to become a product people log in to.
+- You want an AI feature inside a product that already has users.
+- You call one model provider today and need to compare or switch between several.
+- Nobody can say what your AI features cost per run.
+
+What is done:
+- One interface over the providers: A single client for OpenAI, Gemini, Claude, and Perplexity, so the product does not care which model answers and you can change your mind later.
+- Cost and output you can measure: Token-level cost tracking per provider, so every run carries a dollar figure, and structured output the rest of the system can rely on.
+- The platform around it: Authentication, single sign-on, role-based access, batch jobs, and scripted deploys with rollback - the parts that turn a demo into a service.
+
+Where it has been done:
+- MobTools.ai platform (https://maxifjaved.com/projects/mobtools-ai-platform): Six independently deployable services across three environments: a FastAPI auth service, handoff-token single sign-on, an Auth SDK in Python and TypeScript, and five-tier access control. Built as the main developer on the team.
+- AEO Analytics (https://maxifjaved.com/projects/mobtools-aeo): One normalized client over four model providers, batch runs across many brands, and per-provider token-level cost tracking on every run.
+- Contribute Cloud (https://maxifjaved.com/projects/contribute-cloud): Added AI lesson creation to a platform already in classrooms: an OpenAI endpoint that turns a topic into titled slides.
+- Crystal Ball (https://maxifjaved.com/projects/crystalball-pro): Implemented the AI insights feature of a marketing-analytics product, as lead developer.
+
+Q: Which model providers do you work with?
+A: OpenAI, Google Gemini, Anthropic Claude, and Perplexity. In AEO Analytics all four sit behind one normalized client, so the product code never deals with a provider directly.
+
+Q: Can you add AI to a product that already has users?
+A: Yes. Contribute Cloud was a classroom platform with years in production when I added AI lesson creation to it, as one more endpoint in the existing API.
+
+Q: How do you keep LLM costs under control?
+A: By measuring them. In AEO Analytics every analysis run records token-level cost per provider, which makes the trade-off between price and quality across models a number you can read.
+
+Q: What does it cost?
+A: $45/hour, or a fixed quote for a defined piece of work. You can hire me directly or through Upwork.
+
+## Client Feedback
+
+Source: Upwork profile https://www.upwork.com/freelancers/~01b8aa2b53db9555d2, listed there as Muhammad Kashif J.. Upwork has verified the identity, and feedback can only be left by the client of a contract. Figures as of December 2026:
+
+- 100% Job Success on Upwork
+- 38 Upwork jobs
+- 2,602 hours worked there
+- 28 contracts rated 5.0
+
+Quotes are copied word for word from the client feedback; each was rated 5.0 out of 5.
+
+- "We've had the privilege of working with this incredibly talented developer for over two years now, and we're consistently impressed by his unwavering dedication to his craft. His work ethic is nothing short of remarkable and his ability to deliver high-quality code, even under tight deadlines, is exceptional. He's more than just a developer, he's a trustworthy partner who's always available, demonstrating an eagerness to offer assistance whenever needed." - Upwork client, MERN & MEVN Stack, Jan 2022 - Jun 2023, excerpt
+- "His ability to translate my vision into tangible deliverable's was impressive. I always recommend his work to anyone that is looking to hire a developer and I am definitely going to working with him again in the future." - Upwork client, Expert ReactJS Developer, Aug 2020 - Jun 2023, excerpt
+- "Asif did an excelent job, communicantion was very fluid, he did the job very fast and exactly as I requested. He has strong technical skills, good attitude and delivers with quality, highly recommended and will definitively hire again." - Upwork client, React developer needed, Mar 2020
+- "He was able to deliver the code on time and knows his stuff well. He’s willing to help and answer any questions I have. Great job!" - Upwork client, DevOps with ReactJS and MongoDB experience, Dec 2022
+- "A true creative, Muhammad helped me chisel out my big vision into real, tangible assets that I can now use to portray my brand to the world. He always listened to me, gave honest feedback, and was very collaborative." - Upwork client, Frontend Next.js, Tailwind CSS Expert, Jun 2021, excerpt
+- "It was a pleasure working with Asif. He grasps concepts very quickly and is able to implement them smoothly. He is knowledgeable and works in accordance with the allocated time." - Upwork client, Refine a current Jitsi Installation - NodeJS, React, CSS, HTML, SocketIO, Aug 2020
+- "Asif is committed to the job and has an excellent grasp of Node and Javascript in general" - Upwork client, MERN fullstack developer for bug fixing, Mar - Apr 2020
+- "Work well done, Asif! More work coming your way!" - Upwork client, MERN fullstack developer for bug fixing, Mar 2020
+- "Great experience working with Asif, very dedicated and knowledgeable, already planning more work together! Thank you very much Asif!" - Upwork client, Fixes to React Native Mobile App (React+node+mongodb), May - Jun 2020
+- "Asif is very professional in his work. Great communication and great dedication to the work. Delivered before time." - Upwork client, React and Node developer needed, Mar 2020
+- "Muhammad integrated PayPal gateway on our website using React and NodeJs, his full stack development skills were good and his communication was excellent. Thanks!" - Upwork client, Payment system Integration (Node.js and React.js), Jan 2021
+- "I am extremely happy with Asif work. He goes the extra mile to make sure the matches with ur expectations. Very professional. I recommend 100%" - Upwork client, React.js, Aug 2020
+
 ## Contact Information
 
 ### Direct Contact
@@ -136,6 +288,7 @@ Yes — maintenance, bug fixes, feature enhancements, and technical support as l
 ### Professional Profiles
 - GitHub: https://github.com/maxifjaved
 - LinkedIn: https://linkedin.com/in/maxifjaved
+- Upwork: https://www.upwork.com/freelancers/~01b8aa2b53db9555d2 (listed as Muhammad Kashif J.)
 - Website: https://maxifjaved.com
 
 ## Availability for Hire
